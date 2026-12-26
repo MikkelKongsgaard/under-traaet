@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>En aften med mig</title>
+<style>
+:root{color-scheme:dark;--bg:#181112;--panel:#271a1c;--cream:#fff0d9;--muted:#e3c2b2;--pink:#ffada5;--border:#71504d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 0%,#59292f,var(--bg) 67%);color:var(--cream);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100%,650px);padding:clamp(22px,6vw,52px);background:var(--panel);border:1px solid var(--border);border-radius:24px;box-shadow:0 24px 80px #0f080980}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.04;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(3rem,10vw,6.2rem);letter-spacing:-.06em} h2{font-size:clamp(2rem,7vw,3.8rem)}
+p{color:var(--muted);margin:0 0 22px}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--pink);border-bottom:1px dashed var(--border);padding-bottom:14px;margin-bottom:26px}
+header span:first-child{letter-spacing:.13em;text-transform:uppercase;font-size:.875rem}
+button,input{font:inherit}
+button{border:1px solid var(--pink);border-radius:999px;padding:10px 18px;min-height:48px;color:var(--cream);background:transparent;cursor:pointer}
+button.primary{color:#291516;background:var(--pink);font-weight:750}
+button:focus-visible,input:focus-visible,label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+#buttons{position:relative;height:146px;padding-top:6px}
+#no{position:absolute;left:123px;top:6px;max-width:100%}
+#skip{display:inline;padding:0;min-height:48px;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+fieldset{padding:0;border:0;margin:0 0 20px;min-width:0}
+legend{font-weight:750;margin-bottom:8px}
+.option{min-height:52px;display:flex;gap:12px;align-items:center;padding:10px 13px;border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer}
+.option:has(input:checked){border-color:var(--pink);background:#43282c}
+input[type=radio]{accent-color:var(--pink);margin:0;flex:none;width:18px;height:18px}
+small{display:block;color:var(--muted);font-size:.875rem}
+input[type=date]{display:block;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--cream);margin:6px 0 24px;max-width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#summary{white-space:pre-line;background:var(--bg);padding:16px;border-radius:12px;color:var(--cream);margin-bottom:20px}
+#status{margin-top:12px;margin-bottom:0}
+textarea{width:100%;margin-top:12px;font:inherit}
+@media (max-width:480px){
+  body{place-items:start center}
+  main{min-width:0;margin-block:auto}
+  .actions{display:grid;grid-template-columns:1fr}
+  form button[type=submit]{width:100%}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><span>Til min søster</span><span aria-hidden="true">✦</span></header>
+<section id="invite">
+<h1>En aften<br>med mig?</h1>
+<p>Jeg giver maden. Du vælger, hvor vi spiser, og hvad vi laver bagefter.</p>
+<div id="buttons">
+<button id="yes" type="button" class="primary">Ja tak!</button>
+<button id="no" type="button" aria-describedby="hint">Nej tak</button>
+</div>
+<p id="hint" hidden>Den knap er vist lidt genert.</p>
+<button id="skip" type="button">Måske en anden dag</button>
+</section>
+<section id="plan" hidden>
+<h2 tabindex="-1">Du bestemmer</h2>
+<form id="choices">
+<fieldset>
+<legend>Hvor skal vi spise?</legend>
+<label class="option"><input type="radio" name="food" value="Sticks’n’Sushi på Tivoli Hotel" required><span>Sticks’n’Sushi <small>Vegansk sushi og udsigt over byen</small></span></label>
+<label class="option"><input type="radio" name="food" value="Ramen Hokkaido"><span>Ramen Hokkaido <small>Japansk ramen med vegansk tofu på kortet</small></span></label>
+<label class="option"><input type="radio" name="food" value="District Tonkin"><span>District Tonkin <small>Vietnamesisk phở eller karry med tofu</small></span></label>
+<label class="option"><input type="radio" name="food" value="Kalaset til brunch"><span>Kalaset <small>Hvis du hellere vil have brunch</small></span></label>
+</fieldset>
+<fieldset>
+<legend>Hvad skal vi bagefter?</legend>
+<label class="option"><input type="radio" name="after" value="En tur i biografen" required><span>Biografen <small>Du vælger også filmen</small></span></label>
+<label class="option"><input type="radio" name="after" value="En kop kaffe og noget sødt"><span>Kaffe og noget sødt</span></label>
+<label class="option"><input type="radio" name="after" value="En gåtur gennem byen"><span>En gåtur gennem byen</span></label>
+<label class="option"><input type="radio" name="after" value="Vi nøjes med maden"><span>Bare maden</span></label>
+</fieldset>
+<label for="date">Foreslå en dato (valgfrit)</label>
+<input id="date" name="date" type="date">
+<button class="primary" type="submit">Se vores plan</button>
+</form>
+</section>
+<section id="result" hidden>
+<h2 tabindex="-1">Det bliver hyggeligt!</h2>
+<p>Send planen til mig, så finder vi ud af resten.</p>
+<div id="summary"></div>
+<div class="actions">
+<button type="button" class="primary" id="share">Del med Mikkel</button>
+<button type="button" id="copy">Kopiér planen</button>
+<button type="button" id="edit">Ret mine valg</button>
+</div>
+<p id="status" role="status"></p>
+<textarea id="manual" readonly hidden aria-label="Plan til manuel kopiering"></textarea>
+</section>
+<section id="later" hidden>
+<h2 tabindex="-1">Det er helt okay</h2>
+<p>Vi finder bare en anden dag.</p>
+<button type="button" id="return">Tilbage til kortet</button>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const sections = ['invite', 'plan', 'result', 'later'];
+function show(id) {
+  sections.forEach(section => { byId(section).hidden = section !== id; });
+  (byId(id).querySelector('h2') || byId('yes')).focus();
+  window.scrollTo(0, 0);
+}
+byId('yes').addEventListener('click', () => show('plan'));
+byId('skip').addEventListener('click', () => show('later'));
+byId('return').addEventListener('click', () => show('invite'));
+byId('edit').addEventListener('click', () => show('plan'));
+const no = byId('no');
+let nextSpot = 0;
+function dodge(event) {
+  if (event.cancelable && event.type !== 'pointerenter') event.preventDefault();
+  const arena = byId('buttons');
+  const currentLeft = no.offsetLeft;
+  const currentTop = no.offsetTop;
+  const maxLeft = Math.max(0, arena.clientWidth - no.offsetWidth);
+  const maxTop = Math.max(0, arena.clientHeight - no.offsetHeight);
+  const spots = [[maxLeft, maxTop], [0, maxTop], [maxLeft, 53], [0, 53]];
+  for (let attempt = 0; attempt < spots.length; attempt++) {
+    const [left, top] = spots[nextSpot++ % spots.length];
+    if (Math.hypot(left - currentLeft, top - currentTop) < 35) continue;
+    no.style.left = left + 'px';
+    no.style.top = top + 'px';
+    break;
+  }
+}
+no.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') dodge(event); });
+no.addEventListener('pointerdown', dodge);
+no.addEventListener('click', dodge);
+window.addEventListener('resize', () => {
+  no.style.left = '';
+  no.style.top = '';
+});
+let message = '';
+byId('choices').addEventListener('submit', event => {
+  event.preventDefault();
+  const choices = new FormData(event.currentTarget);
+  const date = choices.get('date');
+  const dateText = date ? new Date(date + 'T12:00:00').toLocaleDateString('da-DK', {dateStyle:'long'}) : 'Vi finder en dato sammen';
+  const lines = [choices.get('food'), choices.get('after'), dateText];
+  byId('summary').textContent = lines.join('\n');
+  message = ['Ja tak! Her er mit bud på vores tur:', ...lines].join('\n');
+  byId('status').textContent = '';
+  byId('manual').hidden = true;
+  show('result');
+});
+async function copyPlan() {
+  try {
+    await navigator.clipboard.writeText(message);
+    byId('status').textContent = 'Kopieret. Sæt planen ind i en besked til Mikkel.';
+  } catch {
+    const manual = byId('manual');
+    manual.value = message;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+    byId('status').textContent = 'Kopiér den markerede tekst og send den til Mikkel.';
+  }
+}
+byId('copy').addEventListener('click', copyPlan);
+byId('share').addEventListener('click', async () => {
+  if (!navigator.share) return copyPlan();
+  try { await navigator.share({text: message}); }
+  catch (error) { if (error.name !== 'AbortError') await copyPlan(); }
+});
+</script>
+</body>
+</html>
