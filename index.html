@@ -3,49 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>En aften med mig</title>
+<title>Under træet</title>
 <style>
-:root{color-scheme:dark;--bg:#181112;--panel:#271a1c;--cream:#fff0d9;--muted:#e3c2b2;--pink:#ffada5;--border:#71504d}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 0%,#59292f,var(--bg) 67%);color:var(--cream);font:1rem/1.5 system-ui,sans-serif}
-main{width:min(100%,650px);padding:clamp(22px,6vw,52px);background:var(--panel);border:1px solid var(--border);border-radius:24px;box-shadow:0 24px 80px #0f080980}
-h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.04;margin:0 0 16px;text-wrap:balance}
-h1{font-size:clamp(3rem,10vw,6.2rem);letter-spacing:-.06em} h2{font-size:clamp(2rem,7vw,3.8rem)}
-p{color:var(--muted);margin:0 0 22px}
-header{display:flex;justify-content:space-between;align-items:center;color:var(--pink);border-bottom:1px dashed var(--border);padding-bottom:14px;margin-bottom:26px}
-header span:first-child{letter-spacing:.13em;text-transform:uppercase;font-size:.875rem}
-button,input,select{font:inherit}
-button{border:1px solid var(--pink);border-radius:999px;padding:10px 18px;min-height:48px;color:var(--cream);background:transparent;cursor:pointer}
-button.primary{color:#291516;background:var(--pink);font-weight:750}
-button:focus-visible,input:focus-visible,label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
-#buttons{position:relative;height:146px;padding-top:6px}
-#no{position:absolute;left:123px;top:6px;max-width:100%}
-fieldset{padding:0;border:0;margin:0 0 20px;min-width:0}
-legend{font-weight:750;margin-bottom:8px}
-.option{min-height:52px;display:flex;gap:12px;align-items:center;padding:10px 13px;border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer}
-.option:has(input:checked){border-color:var(--pink);background:#43282c}
-input[type=radio]{accent-color:var(--pink);margin:0;flex:none;width:18px;height:18px}
-small{display:block;color:var(--muted);font-size:.875rem}
-input[type=date],input[type=text],select{display:block;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--cream);margin:6px 0 24px;max-width:100%}
-.custom-choice input[type=text],#timing select{width:100%;margin-bottom:12px;min-height:48px}
-#summary{overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-#summary{white-space:pre-line;background:var(--bg);padding:16px;border-radius:12px;color:var(--cream);margin-bottom:20px}
-#status{margin-top:12px;margin-bottom:0}
-textarea{width:100%;margin-top:12px;font:inherit}
-@media (max-width:480px){
-  body{place-items:start center}
-  main{min-width:0;margin-block:auto}
-  .actions{display:grid;grid-template-columns:1fr}
-  form button[type=submit]{width:100%}
+:root {
+  color-scheme: light;
+  --paper: #fbf5e8;
+  --ink: #263d32;
+  --muted: #596258;
+  --red: #8e292f;
+  --border: #c8c2ad;
+  --white: #fffaf0;
 }
-[hidden]{display:none!important}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: #243c30;
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+main {
+  position: relative;
+  width: min(100%, 590px);
+  min-width: 0;
+  padding: clamp(26px, 7vw, 56px);
+  background: var(--paper);
+  border: 1px solid #e6decb;
+  box-shadow: 0 12px 30px #15231d55;
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #9a4143;
+  pointer-events: none;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+header span:first-child {
+  font: italic 1.15rem/1.1 Georgia, serif;
+  color: var(--red);
+}
+header span:last-child {
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3rem, 11vw, 5.2rem); color: var(--red); }
+h2 { font-size: clamp(2.15rem, 7vw, 3.3rem); color: var(--red); }
+p { color: var(--muted); margin: 0 0 22px; }
+#invite { text-align: center; }
+#invite > p { max-width: 330px; margin-inline: auto; }
+.ornament {
+  width: 76px;
+  margin: 8px auto 24px;
+  color: var(--red);
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ornament::before, .ornament::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid currentColor;
+}
+.signature {
+  color: var(--ink);
+  font: italic 1.2rem/1.5 Georgia, serif;
+  margin: 0 auto;
+}
+button, input, select, textarea { font: inherit; }
+button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: 10px 18px;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { color: var(--white); background: var(--red); border-color: var(--red); }
+button:hover { background: #ebe5d5; }
+button.primary:hover { background: #722025; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, label:has(:focus-visible) {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+#buttons {
+  width: min(100%, 320px);
+  position: relative;
+  height: 130px;
+  padding-top: 6px;
+  margin: 0 auto;
+  text-align: left;
+}
+#yes { width: calc(50% - 6px); }
+#no { position: absolute; left: calc(50% + 6px); top: 6px; max-width: 100%; }
+fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0 0 28px;
+}
+legend {
+  font: 1.35rem/1.4 Georgia, serif;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.option {
+  min-height: 54px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.option:first-of-type { border-top: 1px solid var(--border); }
+.option:has(input:checked) { background: #e8ebdf; }
+.option span { min-width: 0; overflow-wrap: anywhere; font-weight: 550; }
+input[type=radio] { accent-color: var(--red); margin: 0; flex: none; width: 18px; height: 18px; }
+small { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+input[type=date], input[type=text], select, textarea {
+  display: block;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--white);
+  color: var(--ink);
+  margin: 6px 0 24px;
+  max-width: 100%;
+  min-height: 48px;
+}
+.custom-choice, #timing { margin-top: 14px; }
+.custom-choice input[type=text], #timing select, textarea { width: 100%; margin-bottom: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#summary {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  margin-bottom: 24px;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+#status { margin-top: 12px; margin-bottom: 0; }
+@media (max-width: 480px) {
+  body { place-items: start center; }
+  main { margin-block: auto; }
+  header { margin-bottom: 24px; }
+  .actions { display: grid; grid-template-columns: 1fr; }
+  form button[type=submit] { width: 100%; }
+}
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-<header><span>Til min søster</span><span aria-hidden="true">✦</span></header>
+<header><span>Glædelig jul</span><span>Til min søster</span></header>
 <section id="invite">
+<div class="ornament" aria-hidden="true">✦</div>
 <h1>En aften<br>med mig?</h1>
 <p>Jeg giver maden. Du vælger, hvor vi spiser, og hvad vi ellers laver.</p>
 <div id="buttons">
@@ -53,6 +193,7 @@ textarea{width:100%;margin-top:12px;font:inherit}
 <button id="no" type="button" aria-describedby="hint">Nej tak</button>
 </div>
 <p id="hint" hidden>Den knap er vist lidt genert.</p>
+<p class="signature">Kærlig hilsen<br>Mikkel</p>
 </section>
 <section id="plan" hidden>
 <h2 tabindex="-1">Du bestemmer</h2>
