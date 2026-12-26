@@ -14,7 +14,7 @@ h1{font-size:clamp(3rem,10vw,6.2rem);letter-spacing:-.06em} h2{font-size:clamp(2
 p{color:var(--muted);margin:0 0 22px}
 header{display:flex;justify-content:space-between;align-items:center;color:var(--pink);border-bottom:1px dashed var(--border);padding-bottom:14px;margin-bottom:26px}
 header span:first-child{letter-spacing:.13em;text-transform:uppercase;font-size:.875rem}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{border:1px solid var(--pink);border-radius:999px;padding:10px 18px;min-height:48px;color:var(--cream);background:transparent;cursor:pointer}
 button.primary{color:#291516;background:var(--pink);font-weight:750}
 button:focus-visible,input:focus-visible,label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
@@ -26,7 +26,9 @@ legend{font-weight:750;margin-bottom:8px}
 .option:has(input:checked){border-color:var(--pink);background:#43282c}
 input[type=radio]{accent-color:var(--pink);margin:0;flex:none;width:18px;height:18px}
 small{display:block;color:var(--muted);font-size:.875rem}
-input[type=date]{display:block;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--cream);margin:6px 0 24px;max-width:100%}
+input[type=date],input[type=text],select{display:block;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--cream);margin:6px 0 24px;max-width:100%}
+.custom-choice input[type=text],#timing select{width:100%;margin-bottom:12px;min-height:48px}
+#summary{overflow-wrap:anywhere}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 #summary{white-space:pre-line;background:var(--bg);padding:16px;border-radius:12px;color:var(--cream);margin-bottom:20px}
 #status{margin-top:12px;margin-bottom:0}
@@ -45,7 +47,7 @@ textarea{width:100%;margin-top:12px;font:inherit}
 <header><span>Til min søster</span><span aria-hidden="true">✦</span></header>
 <section id="invite">
 <h1>En aften<br>med mig?</h1>
-<p>Jeg giver maden. Du vælger, hvor vi spiser, og hvad vi laver bagefter.</p>
+<p>Jeg giver maden. Du vælger, hvor vi spiser, og hvad vi ellers laver.</p>
 <div id="buttons">
 <button id="yes" type="button" class="primary">Ja tak!</button>
 <button id="no" type="button" aria-describedby="hint">Nej tak</button>
@@ -62,13 +64,30 @@ textarea{width:100%;margin-top:12px;font:inherit}
 <label class="option"><input type="radio" name="food" value="District Tonkin"><span>District Tonkin <small>Vietnamesisk phở eller karry med tofu</small></span></label>
 <label class="option"><input type="radio" name="food" value="Bistro Lupa"><span>Bistro Lupa <small>Vegansk sæsonmenu på Østerbro</small></span></label>
 <label class="option"><input type="radio" name="food" value="Kalaset til brunch"><span>Kalaset <small>Hvis du hellere vil have brunch</small></span></label>
+<label class="option"><input type="radio" name="food" value="custom"><span>Mit eget forslag</span></label>
+<div id="food-custom" class="custom-choice" hidden>
+<label for="food-wish">Hvilken restaurant ønsker du?</label>
+<input id="food-wish" type="text" name="food-wish" placeholder="Skriv dit ønske" maxlength="160" pattern=".*\S.*" disabled>
+</div>
 </fieldset>
 <fieldset>
-<legend>Hvad skal vi bagefter?</legend>
+<legend>Hvad skal vi ellers lave?</legend>
 <label class="option"><input type="radio" name="after" value="En tur i biografen" required><span>Biografen <small>Du vælger også filmen</small></span></label>
 <label class="option"><input type="radio" name="after" value="En kop kaffe og noget sødt"><span>Kaffe og noget sødt</span></label>
 <label class="option"><input type="radio" name="after" value="En gåtur gennem byen"><span>En gåtur gennem byen</span></label>
 <label class="option"><input type="radio" name="after" value="Vi nøjes med maden"><span>Bare maden</span></label>
+<label class="option"><input type="radio" name="after" value="custom"><span>Mit eget forslag</span></label>
+<div id="activity-custom" class="custom-choice" hidden>
+<label for="activity-wish">Hvad har du lyst til?</label>
+<input id="activity-wish" type="text" name="activity-wish" placeholder="Skriv dit ønske" maxlength="160" pattern=".*\S.*" disabled>
+</div>
+<div id="timing" hidden>
+<label for="activity-time">Hvornår skal vi gøre det?</label>
+<select id="activity-time" name="activity-time">
+<option value="after">Efter maden</option>
+<option value="before">Før maden</option>
+</select>
+</div>
 </fieldset>
 <label for="date">Foreslå en dato (valgfrit)</label>
 <input id="date" name="date" type="date">
@@ -123,13 +142,39 @@ window.addEventListener('resize', () => {
   no.style.left = '';
   no.style.top = '';
 });
+const form = byId('choices');
+function syncCustomChoice(name, wrapperId, inputId) {
+  const selected = form.elements[name].value === 'custom';
+  const input = byId(inputId);
+  byId(wrapperId).hidden = !selected;
+  input.disabled = !selected;
+  input.required = selected;
+}
+function syncChoices() {
+  syncCustomChoice('food', 'food-custom', 'food-wish');
+  syncCustomChoice('after', 'activity-custom', 'activity-wish');
+  const activity = form.elements.after.value;
+  byId('timing').hidden = !activity || activity === 'Vi nøjes med maden';
+}
+form.addEventListener('change', syncChoices);
+syncChoices();
 let message = '';
 byId('choices').addEventListener('submit', event => {
   event.preventDefault();
   const choices = new FormData(event.currentTarget);
   const date = choices.get('date');
   const dateText = date ? new Date(date + 'T12:00:00').toLocaleDateString('da-DK', {dateStyle:'long'}) : 'Vi finder en dato sammen';
-  const lines = [choices.get('food'), choices.get('after'), dateText];
+  const food = choices.get('food') === 'custom' ? choices.get('food-wish').trim() : choices.get('food');
+  const activity = choices.get('after') === 'custom' ? choices.get('activity-wish').trim() : choices.get('after');
+  if (!food || !activity) {
+    byId(!food ? 'food-wish' : 'activity-wish').focus();
+    return;
+  }
+  const lines = activity === 'Vi nøjes med maden'
+    ? [food, activity, dateText]
+    : choices.get('activity-time') === 'before'
+      ? ['Før maden: ' + activity, 'Spisested: ' + food, dateText]
+      : ['Spisested: ' + food, 'Efter maden: ' + activity, dateText];
   byId('summary').textContent = lines.join('\n');
   message = ['Ja tak! Her er mit bud på vores tur:', ...lines].join('\n');
   byId('status').textContent = '';
