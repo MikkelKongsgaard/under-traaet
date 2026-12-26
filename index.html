@@ -20,7 +20,6 @@ button.primary{color:#291516;background:var(--pink);font-weight:750}
 button:focus-visible,input:focus-visible,label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
 #buttons{position:relative;height:146px;padding-top:6px}
 #no{position:absolute;left:123px;top:6px;max-width:100%}
-#skip{display:inline;padding:0;min-height:48px;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
 fieldset{padding:0;border:0;margin:0 0 20px;min-width:0}
 legend{font-weight:750;margin-bottom:8px}
 .option{min-height:52px;display:flex;gap:12px;align-items:center;padding:10px 13px;border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer}
@@ -52,7 +51,6 @@ textarea{width:100%;margin-top:12px;font:inherit}
 <button id="no" type="button" aria-describedby="hint">Nej tak</button>
 </div>
 <p id="hint" hidden>Den knap er vist lidt genert.</p>
-<button id="skip" type="button">Måske en anden dag</button>
 </section>
 <section id="plan" hidden>
 <h2 tabindex="-1">Du bestemmer</h2>
@@ -89,23 +87,16 @@ textarea{width:100%;margin-top:12px;font:inherit}
 <p id="status" role="status"></p>
 <textarea id="manual" readonly hidden aria-label="Plan til manuel kopiering"></textarea>
 </section>
-<section id="later" hidden>
-<h2 tabindex="-1">Det er helt okay</h2>
-<p>Vi finder bare en anden dag.</p>
-<button type="button" id="return">Tilbage til kortet</button>
-</section>
 </main>
 <script>
 const byId = id => document.getElementById(id);
-const sections = ['invite', 'plan', 'result', 'later'];
+const sections = ['invite', 'plan', 'result'];
 function show(id) {
   sections.forEach(section => { byId(section).hidden = section !== id; });
   (byId(id).querySelector('h2') || byId('yes')).focus();
   window.scrollTo(0, 0);
 }
 byId('yes').addEventListener('click', () => show('plan'));
-byId('skip').addEventListener('click', () => show('later'));
-byId('return').addEventListener('click', () => show('invite'));
 byId('edit').addEventListener('click', () => show('plan'));
 const no = byId('no');
 let nextSpot = 0;
